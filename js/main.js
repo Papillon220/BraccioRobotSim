@@ -26,6 +26,7 @@
     sim.loadScenario(BS.store.get('scenario', 'farbsort'));
     sim.updateKinematics();
     BS.ui.init();
+    BS.ui.demoFromUrl(); // Labor-Übersicht: Link „Demo“ = index.html?demo
 
     let last = performance.now();
     async function frame(now) {

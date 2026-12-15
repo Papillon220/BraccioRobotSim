@@ -588,6 +588,27 @@
     if (sim.estop) sim.ackEstop();
     BS.auto.runBand();
   }
+  // Vollbild für die Demo. Ohne Benutzergeste (Start über den Link-Parameter ?demo, Gamepad) lehnt der Browser ab:
+  // dann läuft die Demo im Fenster, und der erste Klick (nicht auf „Demo beenden“) schaltet auf Vollbild.
+  function demoFullscreen(first) {
+    const de = document.documentElement;
+    if (!de.requestFullscreen || document.fullscreenElement || !U.demoState) return;
+    de.requestFullscreen()
+      .then(() => U.demoState && (U.demoState.fs = true))
+      .catch(() => {
+        if (!U.demoState) return;
+        if (first) BS.toast('Klick in die Ansicht schaltet auf Vollbild · Esc beendet die Demo');
+        window.addEventListener('pointerdown', (e) => !(e.target.closest && e.target.closest('.demo-exit')) && demoFullscreen(false), { once: true, capture: true });
+      });
+  }
+  // Demo direkt beim Laden starten, wenn die Seite mit ?demo aufgerufen wird (Link „Demo“ der Labor-Übersicht)
+  U.demoFromUrl = function () {
+    const q = new URLSearchParams(location.search);
+    if (!q.has('demo')) return;
+    q.delete('demo'); // nach dem Beenden bzw. Neuladen wieder die normale Seite
+    history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+    U.startDemo();
+  };
   U.startDemo = function () {
     if (U.demoState) return;
     if (BS.cosim && BS.cosim.enabled) {
@@ -605,11 +626,7 @@
     V.clearTrace();
     U.syncToggles();
     document.body.classList.add('demo');
-    const de = document.documentElement;
-    if (de.requestFullscreen)
-      de.requestFullscreen()
-        .then(() => U.demoState && (U.demoState.fs = true))
-        .catch(() => {});
+    demoFullscreen(true);
     sim.paused = false;
     sim.hold = false;
     sim.speed = 1;

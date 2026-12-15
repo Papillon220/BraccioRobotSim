@@ -1,6 +1,6 @@
 # BraccioSim
 
-3D-Simulation des Roboterarms Arduino/TinkerKit **Braccio** im Browser – Version **V1.4.1**.
+3D-Simulation des Roboterarms Arduino/TinkerKit **Braccio** im Browser – Version **V1.4.2**.
 Gestaltung angelehnt an MobileRobotSim (Prof. Dr.-Ing. Frank Bender, DHBW Stuttgart).
 
 ## Starten
@@ -47,6 +47,7 @@ Auf der in +y weisenden Außenwand jedes Behälters zeigen kleine Farbschilder, 
 - **Bild im Bild:** Greifer- oder Stativkamera unten rechts in der 3D-Ansicht einblenden, mit Rahmen und Titelleiste (auch im Video enthalten).
 - **Erkennung mit der Stativkamera:** Im Panel „Umgebung“ einen überwachten Bereich auf dem Tisch festlegen (Vorgaben *Würfelfeld*, *Bandende*, *ganzer Arbeitsbereich* oder Mitte/Breite/Tiefe). Erkannt werden Würfel in diesem Bereich, die im Bildfeld der Stativkamera liegen und nicht verdeckt sind (z. B. durch den Arm); sie werden im 3D-Bild umrahmt und mit Farbe und Lage aufgelistet. Bei der Farb-Sortierung und im Förderband-Reiter lässt sich die **Farberkennung** auf *Stativkamera* umstellen – dann funktioniert die Automatik auch ohne Greiferkamera, und Würfel, die liegen bleiben sollen, werden gar nicht erst angefahren.
 - **Demo-Modus (▶ Demo):** Vollbild, zu Beginn ein Kamera-Rundflug um den Roboter (Mausklick überspringt ihn), dann Förderband-Szenario im Endlosbetrieb mit eingeblendeter Greiferkamera; das Scope mit den gewählten Größen bleibt unten sichtbar, die TCP-Spur läuft – sofern „Spur“ eingeschaltet ist – als rollende Spur mit (in Kamerabildern wird sie wie der TCP-Punkt nicht gezeigt). **Esc** beendet die Demo und stellt Szenario, Ansicht und Einstellungen wieder her.
+- **Demo per Link:** `index.html?demo` startet die Demo direkt nach dem Laden (z. B. aus der Übersicht *RobotikLabor*). Ohne Mausklick erlaubt der Browser kein Vollbild – die Demo läuft dann im Fenster, der erste Klick schaltet auf Vollbild.
 
 ## Tastatur
 
