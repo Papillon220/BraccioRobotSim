@@ -1,6 +1,6 @@
 # BraccioSim
 
-3D-Simulation des Roboterarms Arduino/TinkerKit **Braccio** im Browser – Version **V1.4.2**.
+3D-Simulation des Roboterarms Arduino/TinkerKit **Braccio** im Browser – Version **V1.4.3**.
 Gestaltung angelehnt an MobileRobotSim (Prof. Dr.-Ing. Frank Bender, DHBW Stuttgart).
 
 ## Starten
@@ -160,6 +160,7 @@ Alle Servos auf 90° heißt: Arm steht senkrecht. M5 = 90° heißt: Die Greiferb
 index.html          Einstieg
 start.command       Startskript (macOS)
 css/style.css       Gestaltung (Dunkel- und Hell-Modus)
+img/                Logos: DHBW-Primärlogo (Corporate Design 2026), Bildmarke bei wenig Platz – je hell/dunkel
 js/core.js          Konfiguration, Hilfsfunktionen, Plot
 js/kinematics.js    DH, Vorwärts-/inverse Kinematik, Jacobi, Arbeitsraum, Kalibrier-Schätzung
 js/trajectory.js    Trajektorienplanung
